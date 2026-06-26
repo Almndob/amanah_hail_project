@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم مدير النظام - أمانة حائل بلا ورق</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar admin-sidebar">
+        <div class="sidebar-header">
+            <img src="images/logo.png" alt="شعار أمانة حائل" class="sidebar-logo">
+            <h3 class="sidebar-title">أمانة حائل بلا ورق</h3>
+            <p class="user-role">مدير النظام</p>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>لوحة التحكم</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#users" class="nav-link" data-section="users">
+                        <i class="fas fa-users"></i>
+                        <span>إدارة المستخدمين</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#services" class="nav-link" data-section="services">
+                        <i class="fas fa-cogs"></i>
+                        <span>إدارة الخدمات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#transactions" class="nav-link" data-section="transactions">
+                        <i class="fas fa-file-alt"></i>
+                        <span>جميع المعاملات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#digital-signature" class="nav-link" data-section="digital-signature">
+                        <i class="fas fa-signature"></i>
+                        <span>التوقيع الرقمي</span>
+                        <span class="notification-badge" id="signatureCount">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reports" class="nav-link" data-section="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>التقارير والإحصائيات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#system-logs" class="nav-link" data-section="system-logs">
+                        <i class="fas fa-list-alt"></i>
+                        <span>سجلات النظام</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#settings" class="nav-link" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>إعدادات النظام</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#profile" class="nav-link" data-section="profile">
+                        <i class="fas fa-user"></i>
+                        <span>ملفي الشخصي</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">لوحة التحكم الرئيسية</h1>
+            </div>
+            
+            <div class="header-right">
+                <div class="system-status">
+                    <span class="status-indicator online"></span>
+                    <span class="status-text">النظام يعمل بشكل طبيعي</span>
+                </div>
+                <div class="user-info">
+                    <span class="welcome-text">أهلاً بك، <span id="userName">المدير</span></span>
+                    <div class="user-avatar admin-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="content-area">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="admin-dashboard-grid">
+                    <!-- System Stats -->
+                    <div class="stats-row">
+                        <div class="stat-card admin-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 class="stat-number" id="totalUsers">0</h3>
+                                <p class="stat-label">إجمالي المستخدمين</p>
+                                <span class="stat-change positive">+5 هذا الأسبوع</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card admin-stat">
+                            <div class="stat-icon pending">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 class="stat-number" id="totalTransactions">0</h3>
+                                <p class="stat-label">إجمالي المعاملات</p>
+                                <span class="stat-change positive">+12 اليوم</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card admin-stat">
+                            <div class="stat-icon completed">
+                                <i class="fas fa-signature"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 class="stat-number" id="signedTransactions">0</h3>
+                                <p class="stat-label">معاملات موقعة رقمياً</p>
+                                <span class="stat-change positive">+8 اليوم</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card admin-stat">
+                            <div class="stat-icon attention">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 class="stat-number" id="pendingSignatures">0</h3>
+                                <p class="stat-label">بانتظار التوقيع</p>
+                                <span class="stat-change negative">يحتاج انتباه</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">الإجراءات السريعة</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="admin-quick-actions">
+                                <button class="admin-action-card" onclick="showSection('users')">
+                                    <div class="action-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="action-text">
+                                        <h4>إضافة مستخدم جديد</h4>
+                                        <p>إنشاء حساب موظف أو مدير جديد</p>
+                                    </div>
+                                </button>
+                                
+                                <button class="admin-action-card" onclick="showSection('digital-signature')">
+                                    <div class="action-icon">
+                                        <i class="fas fa-signature"></i>
+                                    </div>
+                                    <div class="action-text">
+                                        <h4>التوقيع الرقمي</h4>
+                                        <p>إدارة التوقيعات الرقمية للمعاملات</p>
+                                    </div>
+                                </button>
+                                
+                                <button class="admin-action-card" onclick="showSection('services')">
+                                    <div class="action-icon">
+                                        <i class="fas fa-plus-circle"></i>
+                                    </div>
+                                    <div class="action-text">
+                                        <h4>إضافة خدمة جديدة</h4>
+                                        <p>إنشاء نوع خدمة جديد في النظام</p>
+                                    </div>
+                                </button>
+                                
+                                <button class="admin-action-card" onclick="showSection('reports')">
+                                    <div class="action-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="action-text">
+                                        <h4>عرض التقارير</h4>
+                                        <p>إحصائيات وتقارير شاملة للنظام</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- System Overview -->
+                    <div class="dashboard-row">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3 class="card-title">نظرة عامة على النظام</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="system-overview">
+                                    <div class="overview-item">
+                                        <div class="overview-icon">
+                                            <i class="fas fa-server"></i>
+                                        </div>
+                                        <div class="overview-content">
+                                            <h4>حالة الخادم</h4>
+                                            <p class="status-online">متصل ويعمل بشكل طبيعي</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="overview-item">
+                                        <div class="overview-icon">
+                                            <i class="fas fa-database"></i>
+                                        </div>
+                                        <div class="overview-content">
+                                            <h4>قاعدة البيانات</h4>
+                                            <p class="status-online">متصلة - آخر نسخة احتياطية: اليوم</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="overview-item">
+                                        <div class="overview-icon">
+                                            <i class="fas fa-shield-alt"></i>
+                                        </div>
+                                        <div class="overview-content">
+                                            <h4>الأمان</h4>
+                                            <p class="status-online">جميع الأنظمة آمنة</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3 class="card-title">النشاط الأخير</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="activity-list" id="adminRecentActivity">
+                                    <!-- سيتم ملؤها بـ JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Digital Signature Section -->
+            <section id="digital-signature-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">إدارة التوقيع الرقمي</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="generateSignatureCode()">
+                            <i class="fas fa-key"></i>
+                            إنشاء رمز توقيع جديد
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="signature-dashboard">
+                    <!-- Signature Stats -->
+                    <div class="signature-stats">
+                        <div class="signature-stat-card">
+                            <div class="stat-icon completed">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 class="stat-number" id="completedSignatures">0</h3>
+                                <p class="stat-label">معاملات موقعة</p>
+                            </div>
+                        </div>
+                        
+                        <div class="signature-stat-card">
+                            <div class="stat-icon pending">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 class="stat-number" id="pendingSignatureCount">0</h3>
+                                <p class="stat-label">بانتظار التوقيع</p>
+                            </div>
+                        </div>
+                        
+                        <div class="signature-stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 class="stat-number" id="activeSignatureCodes">0</h3>
+                                <p class="stat-label">رموز التوقيع النشطة</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pending Signatures -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">المعاملات بانتظار التوقيع الرقمي</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="pending-signatures-table">
+                                <table class="transactions-table">
+                                    <thead>
+                                        <tr>
+                                            <th>رقم المعاملة</th>
+                                            <th>نوع الخدمة</th>
+                                            <th>اسم المواطن</th>
+                                            <th>تاريخ الاعتماد</th>
+                                            <th>الحالة</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pendingSignaturesTableBody">
+                                        <!-- سيتم ملؤها بـ JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Signature Codes Management -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">إدارة رموز التوقيع</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="signature-codes-list" id="signatureCodesList">
+                                <!-- سيتم ملؤها بـ JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Management Section -->
+            <section id="users-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">إدارة المستخدمين</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="showAddUserModal()">
+                            <i class="fas fa-user-plus"></i>
+                            إضافة مستخدم جديد
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="users-management">
+                    <!-- Users Filter -->
+                    <div class="filters-row">
+                        <div class="search-box">
+                            <input type="text" id="usersSearch" placeholder="البحث بالاسم أو رقم الهوية...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <select id="userTypeFilter" class="filter-select">
+                            <option value="">جميع الأنواع</option>
+                            <option value="citizen">مواطن</option>
+                            <option value="auditor">مدقق أولي</option>
+                            <option value="specialist">مختص فني</option>
+                            <option value="manager">مدير معتمد</option>
+                            <option value="admin">مدير نظام</option>
+                        </select>
+                        <select id="userStatusFilter" class="filter-select">
+                            <option value="">جميع الحالات</option>
+                            <option value="active">نشط</option>
+                            <option value="blocked">محظور</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Users Table -->
+                    <div class="users-table-container">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم الهوية</th>
+                                    <th>الاسم الكامل</th>
+                                    <th>نوع المستخدم</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>رقم الجوال</th>
+                                    <th>الحالة</th>
+                                    <th>تاريخ الإنشاء</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- سيتم ملؤها بـ JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Management Section -->
+            <section id="services-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">إدارة الخدمات</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="showAddServiceModal()">
+                            <i class="fas fa-plus-circle"></i>
+                            إضافة خدمة جديدة
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="services-grid" id="servicesManagementGrid">
+                    <!-- سيتم ملؤها بـ JavaScript -->
+                </div>
+            </section>
+
+            <!-- All Transactions Section -->
+            <section id="transactions-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">جميع المعاملات</h2>
+                    <div class="section-actions">
+                        <div class="search-box">
+                            <input type="text" id="allTransactionsSearch" placeholder="البحث برقم المعاملة...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <select id="allTransactionsStatusFilter" class="filter-select">
+                            <option value="">جميع الحالات</option>
+                            <option value="new">جديد</option>
+                            <option value="under_review_auditor">قيد المراجعة الأولية</option>
+                            <option value="under_review_specialist">قيد المراجعة الفنية</option>
+                            <option value="pending_manager_approval">بانتظار الاعتماد</option>
+                            <option value="approved">معتمد</option>
+                            <option value="rejected">مرفوض</option>
+                            <option value="returned_to_citizen">معاد للتعديل</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="transactions-table-container">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>رقم المعاملة</th>
+                                <th>اسم المواطن</th>
+                                <th>نوع الخدمة</th>
+                                <th>تاريخ التقديم</th>
+                                <th>الحالة</th>
+                                <th>آخر تحديث</th>
+                                <th>التوقيع الرقمي</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allTransactionsTableBody">
+                            <!-- سيتم ملؤها بـ JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">التقارير والإحصائيات</h2>
+                </div>
+                
+                <div class="reports-dashboard">
+                    <!-- Report Cards -->
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <div class="report-header">
+                                <h3>تقرير المعاملات الشهري</h3>
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="report-content">
+                                <p>إحصائيات شاملة لجميع المعاملات خلال الشهر الحالي</p>
+                                <button class="btn btn-outline" onclick="generateMonthlyReport()">
+                                    <i class="fas fa-download"></i>
+                                    تحميل التقرير
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="report-card">
+                            <div class="report-header">
+                                <h3>تقرير أداء الموظفين</h3>
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="report-content">
+                                <p>تقييم أداء الموظفين وإنتاجيتهم</p>
+                                <button class="btn btn-outline" onclick="generatePerformanceReport()">
+                                    <i class="fas fa-download"></i>
+                                    تحميل التقرير
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="report-card">
+                            <div class="report-header">
+                                <h3>تقرير التوقيعات الرقمية</h3>
+                                <i class="fas fa-signature"></i>
+                            </div>
+                            <div class="report-content">
+                                <p>إحصائيات التوقيعات الرقمية والأمان</p>
+                                <button class="btn btn-outline" onclick="generateSignatureReport()">
+                                    <i class="fas fa-download"></i>
+                                    تحميل التقرير
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Logs Section -->
+            <section id="system-logs-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">سجلات النظام</h2>
+                    <div class="section-actions">
+                        <select id="logTypeFilter" class="filter-select">
+                            <option value="">جميع السجلات</option>
+                            <option value="activity">سجل النشاط</option>
+                            <option value="error">سجل الأخطاء</option>
+                            <option value="security">سجل الأمان</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="logs-container">
+                    <div class="logs-table-container">
+                        <table class="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ والوقت</th>
+                                    <th>نوع السجل</th>
+                                    <th>المستخدم</th>
+                                    <th>النشاط</th>
+                                    <th>التفاصيل</th>
+                                </tr>
+                            </thead>
+                            <tbody id="systemLogsTableBody">
+                                <!-- سيتم ملؤها بـ JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">إعدادات النظام</h2>
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3 class="card-title">الإعدادات العامة</h3>
+                        </div>
+                        <div class="card-content">
+                            <form id="generalSettingsForm" class="settings-form">
+                                <div class="form-group">
+                                    <label class="form-label">اسم النظام</label>
+                                    <input type="text" id="systemName" class="form-input" value="أمانة حائل بلا ورق">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">البريد الإلكتروني للنظام</label>
+                                    <input type="email" id="systemEmail" class="form-input" value="admin@hail-municipality.gov.sa">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">مهلة انتهاء الجلسة (بالدقائق)</label>
+                                    <input type="number" id="sessionTimeout" class="form-input" value="60">
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    حفظ الإعدادات
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3 class="card-title">إعدادات الأمان</h3>
+                        </div>
+                        <div class="card-content">
+                            <form id="securitySettingsForm" class="settings-form">
+                                <div class="form-group">
+                                    <label class="form-label">الحد الأدنى لطول كلمة المرور</label>
+                                    <input type="number" id="minPasswordLength" class="form-input" value="8">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">عدد محاولات تسجيل الدخول المسموحة</label>
+                                    <input type="number" id="maxLoginAttempts" class="form-input" value="5">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">تفعيل المصادقة الثنائية</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="twoFactorAuth" class="toggle-input">
+                                        <label for="twoFactorAuth" class="toggle-label"></label>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    حفظ الإعدادات
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">ملفي الشخصي</h2>
+                </div>
+                
+                <div class="profile-grid">
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3 class="card-title">المعلومات الشخصية</h3>
+                        </div>
+                        <div class="card-content">
+                            <form id="profileForm" class="profile-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">رقم الهوية الوطنية</label>
+                                        <input type="text" id="profileNationalId" class="form-input" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">الاسم الكامل</label>
+                                        <input type="text" id="profileFullName" class="form-input">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">رقم الجوال</label>
+                                        <input type="tel" id="profilePhone" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">البريد الإلكتروني</label>
+                                        <input type="email" id="profileEmail" class="form-input">
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    حفظ التغييرات
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3 class="card-title">تغيير كلمة المرور</h3>
+                        </div>
+                        <div class="card-content">
+                            <form id="passwordForm" class="profile-form">
+                                <div class="form-group">
+                                    <label class="form-label">كلمة المرور الحالية</label>
+                                    <input type="password" id="currentPassword" class="form-input" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">كلمة المرور الجديدة</label>
+                                    <input type="password" id="newPassword" class="form-input" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">تأكيد كلمة المرور الجديدة</label>
+                                    <input type="password" id="confirmNewPassword" class="form-input" required>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-key"></i>
+                                    تغيير كلمة المرور
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Digital Signature Modal -->
+    <div id="digitalSignatureModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">إضافة التوقيع الرقمي</h3>
+                <button class="modal-close" onclick="closeDigitalSignatureModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="digitalSignatureForm">
+                    <div class="signature-form">
+                        <div class="form-group">
+                            <label class="form-label">رقم المعاملة</label>
+                            <input type="text" id="signatureTransactionId" class="form-input" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">الرقم الفريد للتوقيع</label>
+                            <div class="signature-code-input">
+                                <input type="text" id="signatureUniqueCode" class="form-input" placeholder="أدخل الرقم الفريد للتوقيع">
+                                <button type="button" class="btn btn-secondary" onclick="generateUniqueCode()">
+                                    <i class="fas fa-random"></i>
+                                    إنشاء تلقائي
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">ملاحظات التوقيع</label>
+                            <textarea id="signatureNotes" class="form-input" rows="3" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+                        </div>
+                        
+                        <div class="signature-preview">
+                            <h4>معاينة التوقيع الرقمي</h4>
+                            <div class="signature-stamp">
+                                <div class="stamp-header">أمانة منطقة حائل</div>
+                                <div class="stamp-body">
+                                    <div class="stamp-code" id="previewSignatureCode">DS-XXXX-XXXX</div>
+                                    <div class="stamp-date" id="previewSignatureDate"></div>
+                                </div>
+                                <div class="stamp-footer">توقيع رقمي معتمد</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-signature"></i>
+                            تطبيق التوقيع الرقمي
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeDigitalSignatureModal()">
+                            <i class="fas fa-times"></i>
+                            إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">إضافة مستخدم جديد</h3>
+                <button class="modal-close" onclick="closeAddUserModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">رقم الهوية الوطنية</label>
+                            <input type="text" id="newUserNationalId" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الاسم الكامل</label>
+                            <input type="text" id="newUserFullName" class="form-input" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">نوع المستخدم</label>
+                            <select id="newUserType" class="form-input" required>
+                                <option value="">اختر نوع المستخدم</option>
+                                <option value="auditor">مدقق أولي</option>
+                                <option value="specialist">مختص فني</option>
+                                <option value="manager">مدير معتمد</option>
+                                <option value="admin">مدير نظام</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">البريد الإلكتروني</label>
+                            <input type="email" id="newUserEmail" class="form-input" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">رقم الجوال</label>
+                            <input type="tel" id="newUserPhone" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">كلمة المرور المؤقتة</label>
+                            <input type="password" id="newUserPassword" class="form-input" required>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i>
+                            إضافة المستخدم
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeAddUserModal()">
+                            <i class="fas fa-times"></i>
+                            إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

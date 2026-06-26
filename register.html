@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد - أمانة حائل بلا ورق</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo-section">
+                    <img src="images/logo.png" alt="شعار أمانة حائل" class="auth-logo">
+                    <h1 class="auth-title">أمانة حائل بلا ورق</h1>
+                </div>
+                <h2 class="register-title">إنشاء حساب مواطن جديد</h2>
+                <p class="register-subtitle">املأ البيانات التالية لإنشاء حسابك</p>
+            </div>
+            
+            <form class="auth-form" id="registerForm">
+                <div class="form-group">
+                    <label for="national_id" class="form-label">
+                        <i class="fas fa-id-card"></i>
+                        رقم الهوية الوطنية *
+                    </label>
+                    <input 
+                        type="text" 
+                        id="national_id" 
+                        name="national_id" 
+                        class="form-input" 
+                        placeholder="أدخل رقم الهوية الوطنية (10 أرقام)"
+                        maxlength="10"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="full_name" class="form-label">
+                        <i class="fas fa-user"></i>
+                        الاسم الكامل *
+                    </label>
+                    <input 
+                        type="text" 
+                        id="full_name" 
+                        name="full_name" 
+                        class="form-input" 
+                        placeholder="أدخل الاسم الكامل كما في الهوية"
+                        required
+                    >
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone_number" class="form-label">
+                            <i class="fas fa-phone"></i>
+                            رقم الجوال *
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="phone_number" 
+                            name="phone_number" 
+                            class="form-input" 
+                            placeholder="05xxxxxxxx"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope"></i>
+                            البريد الإلكتروني (اختياري)
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="example@email.com"
+                        >
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock"></i>
+                            كلمة المرور *
+                        </label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                class="form-input" 
+                                placeholder="أدخل كلمة مرور قوية (8 أحرف على الأقل)"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword()">
+                                <i class="fas fa-eye" id="passwordToggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirm_password" class="form-label">
+                            <i class="fas fa-lock"></i>
+                            تأكيد كلمة المرور *
+                        </label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="confirm_password" 
+                                name="confirm_password" 
+                                class="form-input" 
+                                placeholder="أعد إدخال كلمة المرور"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="toggleConfirmPassword()">
+                                <i class="fas fa-eye" id="confirmPasswordToggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="terms-container">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="agree_terms" required>
+                        <span class="checkmark"></span>
+                    </label>
+                    <div class="terms-text">
+                        أوافق على 
+                        <a href="#" class="terms-link">الشروط والأحكام</a> 
+                        و 
+                        <a href="#" class="terms-link">سياسة الخصوصية</a>
+                        الخاصة بأمانة حائل
+                    </div>
+                </div>
+                
+                <button type="submit" class="auth-btn auth-btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    إنشاء الحساب
+                </button>
+                
+                <div class="auth-divider">
+                    <span>أو</span>
+                </div>
+                
+                <div class="register-section">
+                    <p class="register-text">لديك حساب بالفعل؟</p>
+                    <a href="login.html" class="auth-btn auth-btn-secondary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="auth-info">
+            <div class="info-content">
+                <h3 class="info-title">انضم إلى منصة أمانة حائل الرقمية</h3>
+                <p class="info-description">
+                    أنشئ حسابك الآن واستمتع بخدمات رقمية متطورة وسهلة الاستخدام
+                </p>
+                <div class="info-features">
+                    <div class="info-feature">
+                        <i class="fas fa-rocket"></i>
+                        <span>إنجاز المعاملات بسرعة</span>
+                    </div>
+                    <div class="info-feature">
+                        <i class="fas fa-eye"></i>
+                        <span>شفافية كاملة في المتابعة</span>
+                    </div>
+                    <div class="info-feature">
+                        <i class="fas fa-bell"></i>
+                        <span>إشعارات فورية بالتحديثات</span>
+                    </div>
+                    <div class="info-feature">
+                        <i class="fas fa-file-alt"></i>
+                        <span>حفظ إلكتروني للوثائق</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="back-to-home">
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-right"></i>
+            العودة للصفحة الرئيسية
+        </a>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Additional password toggle for confirm password
+        function toggleConfirmPassword() {
+            const passwordInput = document.getElementById('confirm_password');
+            const toggleIcon = document.getElementById('confirmPasswordToggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+        
+        // Real-time validation feedback
+        document.addEventListener('DOMContentLoaded', function() {
+            const nationalIdInput = document.getElementById('national_id');
+            const phoneInput = document.getElementById('phone_number');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirm_password');
+            
+            // National ID validation
+            nationalIdInput.addEventListener('input', function() {
+                const value = this.value;
+                const isValid = /^[12]\d{9}$/.test(value);
+                
+                if (value.length === 10) {
+                    if (isValid) {
+                        this.classList.remove('error');
+                        this.style.borderColor = '#28a745';
+                    } else {
+                        this.classList.add('error');
+                    }
+                } else {
+                    this.classList.remove('error');
+                    this.style.borderColor = '';
+                }
+            });
+            
+            // Phone number validation
+            phoneInput.addEventListener('input', function() {
+                const value = this.value.replace(/\s/g, '');
+                const isValid = /^(05|5)\d{8}$/.test(value);
+                
+                if (value.length >= 9) {
+                    if (isValid) {
+                        this.classList.remove('error');
+                        this.style.borderColor = '#28a745';
+                    } else {
+                        this.classList.add('error');
+                    }
+                } else {
+                    this.classList.remove('error');
+                    this.style.borderColor = '';
+                }
+            });
+            
+            // Password strength indicator
+            passwordInput.addEventListener('input', function() {
+                const value = this.value;
+                const strength = calculatePasswordStrength(value);
+                
+                // Remove existing strength indicator
+                const existingIndicator = this.parentNode.querySelector('.password-strength');
+                if (existingIndicator) {
+                    existingIndicator.remove();
+                }
+                
+                if (value.length > 0) {
+                    const indicator = document.createElement('div');
+                    indicator.className = `password-strength strength-${strength.level}`;
+                    indicator.textContent = strength.text;
+                    this.parentNode.appendChild(indicator);
+                }
+            });
+            
+            // Confirm password validation
+            confirmPasswordInput.addEventListener('input', function() {
+                const password = passwordInput.value;
+                const confirmPassword = this.value;
+                
+                if (confirmPassword.length > 0) {
+                    if (password === confirmPassword) {
+                        this.classList.remove('error');
+                        this.style.borderColor = '#28a745';
+                    } else {
+                        this.classList.add('error');
+                    }
+                } else {
+                    this.classList.remove('error');
+                    this.style.borderColor = '';
+                }
+            });
+        });
+        
+        function calculatePasswordStrength(password) {
+            let score = 0;
+            
+            if (password.length >= 8) score++;
+            if (password.length >= 12) score++;
+            if (/[a-z]/.test(password)) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+            
+            if (score < 3) return { level: 'weak', text: 'ضعيفة' };
+            if (score < 5) return { level: 'medium', text: 'متوسطة' };
+            return { level: 'strong', text: 'قوية' };
+        }
+    </script>
+    
+    <style>
+        .password-strength {
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .strength-weak {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .strength-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .strength-strong {
+            background: #d4edda;
+            color: #155724;
+        }
+    </style>
+</body>
+</html>

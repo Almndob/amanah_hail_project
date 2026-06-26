@@ -1,0 +1,41 @@
+2025-09-21 18:42:44 - Failed to log failed login attempt: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.failed_logins' doesn't exist
+2025-09-21 18:42:44 - Login error: بيانات الدخول غير صحيحة - Context: {"identifier":"1000000000","ip":"::1"}
+2025-09-21 18:43:17 - Failed to log failed login attempt: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.failed_logins' doesn't exist
+2025-09-21 18:43:17 - Login error: بيانات الدخول غير صحيحة - Context: {"identifier":"1000000001","ip":"::1"}
+2025-09-21 18:44:28 - Failed to log activity: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.activity_log' doesn't exist
+2025-09-21 18:45:30 - Failed to log activity: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.activity_log' doesn't exist
+2025-09-21 18:48:02 - Failed to log failed login attempt: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.failed_logins' doesn't exist
+2025-09-21 18:48:02 - Login error: بيانات الدخول غير صحيحة - Context: {"identifier":"1000000001","ip":"::1"}
+2025-09-21 18:48:16 - Failed to log activity: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.activity_log' doesn't exist
+2025-09-21 18:58:48 - Uncaught Exception: Call to undefined function getPDO()
+2025-09-21 19:02:02 - Uncaught Exception: Call to undefined function getPDO()
+2025-09-21 19:02:08 - Uncaught Exception: Call to undefined function getPDO()
+2025-09-21 19:04:15 - PHP Error: Undefined variable $message in C:\xampp\htdocs\amanah_hail_project\api\update.php on line 75
+2025-09-21 19:04:16 - PHP Error: Undefined variable $message in C:\xampp\htdocs\amanah_hail_project\api\update.php on line 75
+2025-09-21 19:04:17 - PHP Error: Undefined variable $message in C:\xampp\htdocs\amanah_hail_project\api\update.php on line 75
+2025-09-21 19:04:17 - PHP Error: Undefined variable $message in C:\xampp\htdocs\amanah_hail_project\api\update.php on line 75
+2025-09-21 19:04:17 - PHP Error: Undefined variable $message in C:\xampp\htdocs\amanah_hail_project\api\update.php on line 75
+2025-09-21 19:04:18 - PHP Error: Undefined variable $message in C:\xampp\htdocs\amanah_hail_project\api\update.php on line 75
+2025-09-21 19:04:19 - PHP Error: Undefined variable $message in C:\xampp\htdocs\amanah_hail_project\api\update.php on line 75
+2025-09-21 19:04:19 - PHP Error: Undefined variable $message in C:\xampp\htdocs\amanah_hail_project\api\update.php on line 75
+2025-09-21 19:13:26 - Failed to log activity: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.activity_log' doesn't exist
+2025-09-21 19:22:33 - Failed to log activity: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.activity_log' doesn't exist
+2025-09-21 19:23:25 - Failed to log activity: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.activity_log' doesn't exist
+2025-09-21 19:24:32 - Failed to log activity: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.activity_log' doesn't exist
+2025-09-21 19:24:45 - Admin Users API error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_blocked' in 'field list'
+2025-09-21 19:25:32 - Digital Signature API error: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.digital_signatures' doesn't exist
+2025-09-21 19:25:32 - Digital Signature API error: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.signature_codes' doesn't exist
+2025-09-21 19:25:36 - Digital Signature API error: حدث خطأ في إنشاء رمز التوقيع: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.signature_codes' doesn't exist
+2025-09-21 19:25:43 - Digital Signature API error: حدث خطأ في إنشاء رمز التوقيع: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.signature_codes' doesn't exist
+2025-10-15 18:19:08 - Registration error: المستخدم موجود مسبقاً - Context: {"national_id":"1000000000","ip":"::1"}
+2025-10-15 18:19:17 - Registration error: المستخدم موجود مسبقاً - Context: {"national_id":"1000800000","ip":"::1"}
+2025-10-15 18:19:21 - Registration error: المستخدم موجود مسبقاً - Context: {"national_id":"1000800000","ip":"::1"}
+2025-10-15 18:19:30 - Registration error: المستخدم موجود مسبقاً - Context: {"national_id":"1000800000","ip":"::1"}
+2025-10-15 18:19:32 - Registration error: المستخدم موجود مسبقاً - Context: {"national_id":"1000800000","ip":"::1"}
+2025-10-15 18:20:45 - Failed to log failed login attempt: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.failed_logins' doesn't exist
+2025-10-15 18:20:45 - Login error: بيانات الدخول غير صحيحة - Context: {"identifier":"mohammed123@gmail.com","ip":"::1"}
+2025-10-15 18:21:07 - Failed to log failed login attempt: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.failed_logins' doesn't exist
+2025-10-15 18:21:07 - Login error: بيانات الدخول غير صحيحة - Context: {"identifier":"1111111111","ip":"::1"}
+2025-10-15 18:21:18 - Failed to log failed login attempt: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.failed_logins' doesn't exist
+2025-10-15 18:21:18 - Login error: بيانات الدخول غير صحيحة - Context: {"identifier":"1111111111","ip":"::1"}
+2025-10-15 18:26:29 - Failed to log activity: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'amanah_hail.activity_log' doesn't exist
